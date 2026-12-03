@@ -23,6 +23,7 @@ import { requireAuth } from "./middleware/auth.js";
 import { authorizeAttachment } from "./middleware/attachmentAuth.js";
 import ticketActivityRoutes from "./routes/ticket-activity.js";
 import workRoutes from "./routes/work.js";
+import leadToDealPartnerRoutes from "./routes/partner.js";
 import { WorkError } from "./lib/staff-ticket-service.js";
 import { requireWebhookSecret } from "./middleware/webhook.js";
 import boss from "./lib/boss.js";
@@ -141,6 +142,10 @@ app.use(cors({
   origin: process.env.CLIENT_URL || "http://localhost:5173",
   credentials: true,
 }));
+
+// Lead To Deal partner API: server-to-server, API-key auth, no session. Mounted before the
+// global body parsers so the key is checked before any body is read; it parses its own JSON.
+app.use("/api/partner/lead-to-deal", leadToDealPartnerRoutes);
 
 app.use(express.json({ limit: "50kb" }));
 app.use(express.urlencoded({ extended: true, limit: "50kb" }));
