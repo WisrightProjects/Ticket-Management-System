@@ -139,6 +139,9 @@ model Ticket {
   hrmsClientName  String?
   hrmsProjectId   String?
   hrmsProjectName String?
+  // Partner tenancy (Lead To Deal): the partner's company id and name
+  tenantId        String?
+  tenantName      String?
   rating         Int?
   ratingText     String?
 
@@ -173,6 +176,7 @@ model Ticket {
   @@index([teamId, status])
   @@index([assignedToId, status])
   @@index([dueAt, status])
+  @@index([project, tenantId])
 
   @@map("tickets")
 }
