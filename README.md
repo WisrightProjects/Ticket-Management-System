@@ -183,6 +183,7 @@ All variables go in `server/.env`. Variables marked **required** must be present
 | `GMAIL_PUBSUB_SECRET` | GCP Pub/Sub push verification secret | No |
 | `HRMS_API_URL` | HRMS-POC base URL (customer/employee data source) | No |
 | `HRMS_API_KEY` | HRMS-POC API key | No |
+| `LEAD_TO_DEAL_API_KEY` | Shared secret Lead To Deal's server sends as `x-api-key` to `/api/partner/lead-to-deal/*` (partner ticket API). Unset = every partner request gets 401 | No |
 
 ---
 
